@@ -5,17 +5,18 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.9, 25 December 2026
+v0.10, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
 ## The protocol
 
 1. **New dev.** Copy alpha to a new branch with its own name, such as sprint_report_export. That branch is dev, and the work is committed there.
-2. **Test.** Put dev on the dev server, and test it there.
+2. **Test.** Put dev on the dev env server, and test it there.
 3. **Archive.** Copy alpha to the next numbered archive, such as archive-1.5 after archive-1.4.
 4. **Alpha.** Merge dev into alpha, once, and then delete dev.
-5. **Production.** Later, merge alpha into main or master. A dev never merges there.
+5. **Test.** Put alpha on the alpha env server, and test it there.
+6. **Production.** Later, merge alpha into main or master. A dev never merges there.
 
 ## Dependency
 
@@ -66,7 +67,7 @@ git for-each-ref --count=1 --sort=-committerdate --format='%(refname:lstrip=3)' 
 
 Take the number after it. The newest archive is not always the one with the largest number: archive-1.11 can be older than archive-1.4.
 
-**Merge, in steps 4 and 5.** Open a pull request, and run the checks below before it is merged. The `gh pr` commands use GitHub's GraphQL interface, which is closed in Claude cloud sessions, so these commands use its REST interface. The second one is the merge, and GitHub refuses it when the source has moved past the tested commit:
+**Merge, in steps 4 and 6.** Open a pull request, and run the checks below before it is merged. The `gh pr` commands use GitHub's GraphQL interface, which is closed in Claude cloud sessions, so these commands use its REST interface. The second one is the merge, and GitHub refuses it when the source has moved past the tested commit:
 
 ```bash
 gh api repos/OWNER/REPO/pulls -f head=SOURCE -f base=TARGET -f title='TITLE' -f body='BODY'
@@ -81,7 +82,7 @@ git fetch origin && git merge-base --is-ancestor origin/DEV origin/alpha && git 
 
 ## Checks before a merge
 
-The source is the branch that merges, and the target is the branch it merges into: dev into alpha in step 4, and alpha into main or master in step 5.
+The source is the branch that merges, and the target is the branch it merges into: dev into alpha in step 4, and alpha into main or master in step 6.
 
 1. **The source holds all of the target's work.** This must print nothing:
 
@@ -93,15 +94,15 @@ The source is the branch that merges, and the target is the branch it merges int
 
 2. **The merge keeps the commits.** Merge with a merge commit, never with a squash or a rebase. Those two give the same work new commits, and check 1 then reports the work as missing.
 
-3. **A person has accepted alpha, before step 5.** Put the person's name, the date and the commit that the person tested in the pull request. The acceptance comes from the person's own words, so do not write one that no person gave. When alpha has moved past that commit, the new commits need an acceptance too.
+3. **A person has accepted alpha, before step 6.** Put the person's name, the date and the commit that the person tested in the pull request. The acceptance comes from the person's own words, so do not write one that no person gave. When alpha has moved past that commit, the new commits need an acceptance too.
 
-4. **No merge deletes alpha.** Alpha is the source of step 5, and GitHub can delete a source branch after its merge. Before step 5, this must print `false`:
+4. **No merge deletes alpha.** Alpha is the source of step 6, and GitHub can delete a source branch after its merge. Before step 6, this must print `false`:
 
    ```bash
    gh api repos/OWNER/REPO --jq .delete_branch_on_merge
    ```
 
-   When it prints `true`, do not merge alpha. Say that someone first has to turn off the repository's setting "Automatically delete head branches." After step 5, never use the "Delete branch" button on the pull request's page.
+   When it prints `true`, do not merge alpha. Say that someone first has to turn off the repository's setting "Automatically delete head branches." After step 6, never use the "Delete branch" button on the pull request's page.
 
 ## What this skill leaves open
 
