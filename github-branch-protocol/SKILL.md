@@ -5,7 +5,7 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.2, 24 December 2026
+v0.3, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -40,21 +40,6 @@ Translate its branch names before acting on them. Its main is the development br
 List the repository's branches first, and say whether main or master is production before any merge.
 
 Where the two skills differ, this skill holds. The permanent development branch and the feature branches of apply-gitlab-flow have no place here, because a dev is cut from alpha, holds the work and is deleted. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
-
-## The default branch
-
-Alpha has to be the repository's default branch on GitHub. This setting stops two things that GitHub offers by itself and that break the protocol:
-
-- After a merge, GitHub offers to delete the source branch. In step 4 that is dev, as the protocol says. In step 5 it is alpha. GitHub does not delete a default branch.
-- GitHub aims a new pull request at the default branch unless another branch is named. When the default is main or master, it offers to merge alpha or a dev into production.
-
-Before step 5, this must print `alpha`:
-
-```bash
-gh api repos/OWNER/REPO --jq .default_branch
-```
-
-When it prints another name, do not merge alpha. Say that an administrator first has to make alpha the default branch in the repository's settings.
 
 ## How to do the steps
 
@@ -111,6 +96,14 @@ The source is the branch that merges, and the target is the branch it merges int
 
 3. **A person has accepted alpha, before step 5.** Put the person's name, the date and the commit that the person tested in the pull request. The acceptance comes from the person's own words, so do not write one that no person gave. When alpha has moved past that commit, the new commits need an acceptance too.
 
+4. **No merge deletes alpha.** Alpha is the source of step 5, and GitHub can delete a source branch after its merge. Before step 5, this must print `false`:
+
+   ```bash
+   gh api repos/OWNER/REPO --jq .delete_branch_on_merge
+   ```
+
+   When it prints `true`, do not merge alpha. Say that someone first has to turn off the repository's setting "Automatically delete head branches." After step 5, never use the "Delete branch" button on the pull request's page.
+
 ## Urgent fix to production
 
 The five steps do not cover a fix that cannot wait for them. Make such a fix by section 6 of apply-gitlab-flow, which calls it a hotfix, with the names in the table. Cut the fix's branch from main or master, and merge it there first. Then merge the same branch into alpha and into each open dev, because every new dev is a copy of alpha and would carry the fault. Keep the branch until all of them have the fix.
@@ -123,6 +116,4 @@ This skill does not say who merges a pull request or how a release is tagged. Fo
 
 - apply-gitlab-flow, in jeffreytse/grimoire-core at commit 5a114c6. Read in full on 24 December 2026.
 - GitLab docs, version 16.2, "Introduction to Git workflows," section "Environment branches with GitLab Flow": work moves one way through the environments, and an urgent fix goes into production first. GitLab dropped the page after this version. Read on 24 December 2026. https://github.com/gitlabhq/gitlabhq/blob/v16.2.0/doc/topics/gitlab_flow.md
-- The promote skill, in earhackerdem/harness at commit 963c771 (MIT license): checks 1, 2 and 3, restated here in other words. Read on 24 December 2026. https://github.com/earhackerdem/harness/blob/963c771c1a078d8d06b21858b02563fb9aad3d4b/.agents/skills/promote/SKILL.md
-- GitHub Docs, "Managing branches within your repository": a default branch can be deleted only after another branch is made the default. Read on 24 December 2026. https://docs.github.com/en/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository
-- GitHub Docs, "Branches": the default branch is the base of a new pull request unless another branch is named. Read in a search excerpt on 24 December 2026. https://docs.github.com/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
+- The promote skill, in earhackerdem/harness at commit 963c771 (MIT license): the checks before a merge, restated here in other words. Read on 24 December 2026. https://github.com/earhackerdem/harness/blob/963c771c1a078d8d06b21858b02563fb9aad3d4b/.agents/skills/promote/SKILL.md
