@@ -5,7 +5,7 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.12, 25 December 2026
+v0.13, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -16,7 +16,7 @@ This skill holds the branch protocol for a GitHub repository that takes its work
 3. **Archive.** Copy alpha to the next numbered archive, such as archive-1.5 after archive-1.4.
 4. **Alpha.** Merge dev into alpha, once, and then delete dev.
 5. **Test.** Put alpha on the alpha env server, and test it there.
-6. **Production.** Later, merge alpha into main or master. A dev never merges there.
+6. **Production.** Later, merge alpha into main or master. A dev never merges there. Release production master/main on the production env server.
 
 ## Dependency
 
