@@ -5,7 +5,7 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.7, 25 December 2026
+v0.8, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -27,16 +27,17 @@ https://raw.githubusercontent.com/jeffreytse/grimoire-core/5a114c6746d2c17223f21
 - Install nothing from that repository, and do not run its installer, grimoire, which adds instructions and hooks of its own to the agent.
 - When the file does not load, say so and do no branch work.
 
-Translate its branch names before acting on them. Its main is the integration branch. Here main is production, so an agent that follows its words as written merges untested work into production.
+Translate its branch names before acting on them. Its main is the development branch. Here main is production, so an agent that follows its words as written merges untested work into production.
 
 | apply-gitlab-flow says | Here it is |
 |---|---|
-| main | alpha |
+| main | dev |
+| staging | alpha |
 | production | main or master |
 
 List the repository's branches first, and say whether main or master is production before any merge.
 
-Where the two skills differ, this skill holds. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
+Where the two skills differ, this skill holds. The permanent development branch and the feature branches of apply-gitlab-flow have no place here, because a dev is cut from alpha, holds the work and is deleted. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
 
 ## How to do the steps
 
