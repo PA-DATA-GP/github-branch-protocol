@@ -1,11 +1,11 @@
 ---
 name: github-branch-protocol
-description: "Use before any branch work in a GitHub repository with dev, alpha and production branches: a push, pull request, merge, new dev, archive, release to main or master, or deleting a branch. It depends on git-flow-skill: fetch that file first."
+description: "Use before any branch work in a GitHub repository with dev, alpha and production branches: a push, pull request, merge, new dev, archive, release to main or master, or deleting a branch. It depends on git-flow-skill: fetch that file first. It gives the steps from dev through alpha to production, the Git commands, and the checks before a merge."
 ---
 
 # GitHub branch protocol
 
-v0.11, 25 December 2026
+v0.12, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
