@@ -5,7 +5,7 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.10, 25 December 2026
+v0.11, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -54,7 +54,7 @@ Run `git fetch --prune origin` before each step, because someone else may have m
 **Copy alpha, in steps 1 and 3.** The push runs only when the new name is free:
 
 ```bash
-git ls-remote --exit-code --heads origin NEW || git push origin origin/alpha:refs/heads/NEW
+git ls-remote --exit-code --heads origin NEW; [ $? -eq 2 ] && git push origin origin/alpha:refs/heads/NEW
 ```
 
 Never push to an archive that exists. Each archive is a past state of alpha, so Git moves the archive to today's alpha without an error, and the past state is lost.
