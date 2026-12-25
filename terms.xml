@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The jargon shared by the people who manage branches in GitHub repositories (the skill percipuum, section
+     Repository lists, in PA-DATA-GP/core-skills). member-strength is a term's starting strength for a member, 0 to 3. -->
+<percipua repository="github-branch-protocol" field="Branch management in GitHub repositories" updated="2026-12-24">
+  <term name="dev" member-strength="2">
+    <meaning>A temporary branch that is copied from alpha, has its own name, holds the work, merges into alpha once and is then deleted.</meaning>
+    <source>github-branch-protocol/SKILL.md</source>
+  </term>
+  <term name="alpha" member-strength="2">
+    <meaning>The permanent branch that takes each tested dev, and that later merges into production.</meaning>
+    <source>github-branch-protocol/SKILL.md</source>
+  </term>
+  <term name="production" member-strength="3">
+    <meaning>The permanent branch that the live product runs from, named main or master.</meaning>
+    <source>github-branch-protocol/SKILL.md</source>
+  </term>
+  <term name="archive" member-strength="2">
+    <meaning>A numbered branch, such as archive-1.4, that keeps alpha as it stood before a dev merged into it.</meaning>
+    <source>github-branch-protocol/SKILL.md</source>
+  </term>
+</percipua>
