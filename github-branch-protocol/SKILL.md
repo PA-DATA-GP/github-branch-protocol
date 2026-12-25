@@ -1,11 +1,11 @@
 ---
 name: github-branch-protocol
-description: "Use before any branch work in a GitHub repository with dev, alpha and production branches: a push, pull request, merge, new dev, archive, release to main or master, or deleting a branch. It depends on apply-gitlab-flow: fetch that file first."
+description: "Use before any branch work in a GitHub repository with dev, alpha and production branches: a push, pull request, merge, new dev, archive, release to main or master, or deleting a branch. It depends on git-flow-skill: fetch that file first."
 ---
 
 # GitHub branch protocol
 
-v0.8, 25 December 2026
+v0.9, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -19,25 +19,26 @@ This skill holds the branch protocol for a GitHub repository that takes its work
 
 ## Dependency
 
-This skill depends on the skill apply-gitlab-flow, one file in the public repository jeffreytse/grimoire-core (MIT license). Before any branch work, fetch the file and read it in full:
+This skill depends on the skill git-flow-skill, one file in the public repository Sunwood-ai-labs/git-flow-skill (MIT license). Before any branch work, fetch the file and read it in full:
 
-https://raw.githubusercontent.com/jeffreytse/grimoire-core/5a114c6746d2c17223f21e431c6236af50134b3e/skills/engineering/development/skills/apply-gitlab-flow/SKILL.md
+https://raw.githubusercontent.com/Sunwood-ai-labs/git-flow-skill/b574753afd7f17c4ebd207a18c174881c8f9021b/SKILL.md
 
 - The address names one commit, so the text cannot change without a change here. Move to a newer version only after reading it in full.
-- Install nothing from that repository, and do not run its installer, grimoire, which adds instructions and hooks of its own to the agent.
+- Install nothing from that repository, and do not run its script, init-git-flow.ps1, which creates a branch named develop.
 - When the file does not load, say so and do no branch work.
 
-Translate its branch names before acting on them. Its main is the development branch. Here main is production, so an agent that follows its words as written merges untested work into production.
+Translate its branch names before acting on them:
 
-| apply-gitlab-flow says | Here it is |
+| git-flow-skill says | Here it is |
 |---|---|
-| main | dev |
-| staging | alpha |
-| production | main or master |
+| develop | alpha |
+| feature | dev |
+| release | none: alpha itself merges into main or master |
+| main | main or master |
 
 List the repository's branches first, and say whether main or master is production before any merge.
 
-Where the two skills differ, this skill holds. The permanent development branch and the feature branches of apply-gitlab-flow have no place here, because a dev is cut from alpha, holds the work and is deleted. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
+Where the two skills differ, this skill holds.
 
 ## How to do the steps
 
@@ -65,7 +66,7 @@ git for-each-ref --count=1 --sort=-committerdate --format='%(refname:lstrip=3)' 
 
 Take the number after it. The newest archive is not always the one with the largest number: archive-1.11 can be older than archive-1.4.
 
-**Merge, in steps 4 and 5.** Open a pull request, and run the checks below before it is merged. The `gh pr` commands in apply-gitlab-flow use GitHub's GraphQL interface, which is closed in Claude cloud sessions, so these commands use its REST interface. The second one is the merge, and GitHub refuses it when the source has moved past the tested commit:
+**Merge, in steps 4 and 5.** Open a pull request, and run the checks below before it is merged. The `gh pr` commands use GitHub's GraphQL interface, which is closed in Claude cloud sessions, so these commands use its REST interface. The second one is the merge, and GitHub refuses it when the source has moved past the tested commit:
 
 ```bash
 gh api repos/OWNER/REPO/pulls -f head=SOURCE -f base=TARGET -f title='TITLE' -f body='BODY'
@@ -108,6 +109,6 @@ This skill does not say who merges a pull request or how a release is tagged. Fo
 
 ## Sources
 
-- apply-gitlab-flow, in jeffreytse/grimoire-core at commit 5a114c6. Read in full on 24 December 2026.
+- git-flow-skill, in Sunwood-ai-labs/git-flow-skill at commit b574753. Read in full on 25 December 2026.
 - GitLab docs, version 16.2, "Introduction to Git workflows," section "Environment branches with GitLab Flow": work moves one way through the environments. GitLab dropped the page after this version. Read on 24 December 2026. https://github.com/gitlabhq/gitlabhq/blob/v16.2.0/doc/topics/gitlab_flow.md
 - The promote skill, in earhackerdem/harness at commit 963c771 (MIT license): the checks before a merge, restated here in other words. Read on 24 December 2026. https://github.com/earhackerdem/harness/blob/963c771c1a078d8d06b21858b02563fb9aad3d4b/.agents/skills/promote/SKILL.md
