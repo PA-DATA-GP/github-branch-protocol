@@ -5,7 +5,7 @@ description: "Use before any branch work in a GitHub repository with dev, alpha 
 
 # GitHub branch protocol
 
-v0.3, 25 December 2026
+v0.4, 25 December 2026
 
 This skill holds the branch protocol for a GitHub repository that takes its work through dev, alpha and production. Alpha and production are permanent branches, and production is the branch named main or master. A dev is temporary: it is a copy of alpha with its own name, and it merges into alpha once.
 
@@ -14,10 +14,10 @@ This skill holds the branch protocol for a GitHub repository that takes its work
 1. **New dev.** Copy alpha to a new branch with its own name, such as sprint_report_export. That branch is dev, and the work is committed there.
 2. **Test.** Put dev on the dev server, and test it there.
 3. **Archive.** Copy alpha to the next numbered archive, such as archive-1.5 after archive-1.4.
-4. **Alpha.** Merge dev into alpha, once, and then delete dev. A fault found on alpha afterward is fixed in a new dev.
+4. **Alpha.** Merge dev into alpha, once, and then delete dev. A fault found on alpha afterward is fixed in alpha.
 5. **Production.** Later, merge alpha into main or master. A dev never merges there.
 
-Only step 4 changes alpha. Push nothing to alpha, and open no pull request into it from a branch that is not dev. The one exception is an urgent fix to production, which has its own section below.
+Only two things change alpha: step 4, and a hot fix, which has its own section below. Push nothing else to alpha, and open no pull request into it from a branch that is not dev.
 
 ## Dependency
 
@@ -39,7 +39,7 @@ Translate its branch names before acting on them. Its main is the development br
 
 List the repository's branches first, and say whether main or master is production before any merge.
 
-Where the two skills differ, this skill holds. The permanent development branch and the feature branches of apply-gitlab-flow have no place here, because a dev is cut from alpha, holds the work and is deleted. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
+Where the two skills differ, this skill holds. The permanent development branch and the feature branches of apply-gitlab-flow have no place here, because a dev is cut from alpha, holds the work and is deleted. Its rule never to commit directly to staging has one exception here: a hot fix, which always goes to alpha. Its section 6, which merges a hotfix into production first, does not hold here. Do not repeat the claims in its section "Why This Is Best Practice": no source was found for its figure of 60 percent fewer incidents.
 
 ## How to do the steps
 
@@ -90,7 +90,7 @@ The source is the branch that merges, and the target is the branch it merges int
    git log --oneline --no-merges origin/SOURCE..origin/TARGET
    ```
 
-   A line that it prints is work that the tests on the source did not cover, such as an urgent fix. Bring that work into the source, and test the source again before the merge.
+   A line that it prints is work that the tests on the source did not cover, such as a hot fix made on alpha after dev was copied. Bring that work into the source, and test the source again before the merge.
 
 2. **The merge keeps the commits.** Merge with a merge commit, never with a squash or a rebase. Those two give the same work new commits, and check 1 then reports the work as missing.
 
@@ -104,9 +104,9 @@ The source is the branch that merges, and the target is the branch it merges int
 
    When it prints `true`, do not merge alpha. Say that someone first has to turn off the repository's setting "Automatically delete head branches." After step 5, never use the "Delete branch" button on the pull request's page.
 
-## Urgent fix to production
+## Hot fix
 
-The five steps do not cover a fix that cannot wait for them. Make such a fix by section 6 of apply-gitlab-flow, which calls it a hotfix, with the names in the table. Cut the fix's branch from main or master, and merge it there first. Then merge the same branch into alpha and into each open dev, because every new dev is a copy of alpha and would carry the fault. Keep the branch until all of them have the fix.
+A hot fix always goes to alpha, whether the fault was found on alpha or in production. Commit it on alpha, and never on main or master. It reaches production when alpha merges there, in step 5. A dev that was copied before the fix takes it from alpha before step 4, as check 1 says.
 
 ## What this skill leaves open
 
@@ -115,5 +115,5 @@ This skill does not say who merges a pull request or how a release is tagged. Fo
 ## Sources
 
 - apply-gitlab-flow, in jeffreytse/grimoire-core at commit 5a114c6. Read in full on 24 December 2026.
-- GitLab docs, version 16.2, "Introduction to Git workflows," section "Environment branches with GitLab Flow": work moves one way through the environments, and an urgent fix goes into production first. GitLab dropped the page after this version. Read on 24 December 2026. https://github.com/gitlabhq/gitlabhq/blob/v16.2.0/doc/topics/gitlab_flow.md
+- GitLab docs, version 16.2, "Introduction to Git workflows," section "Environment branches with GitLab Flow": work moves one way through the environments. The page sends an urgent fix into production first, and this skill does not. GitLab dropped the page after this version. Read on 24 December 2026. https://github.com/gitlabhq/gitlabhq/blob/v16.2.0/doc/topics/gitlab_flow.md
 - The promote skill, in earhackerdem/harness at commit 963c771 (MIT license): the checks before a merge, restated here in other words. Read on 24 December 2026. https://github.com/earhackerdem/harness/blob/963c771c1a078d8d06b21858b02563fb9aad3d4b/.agents/skills/promote/SKILL.md
