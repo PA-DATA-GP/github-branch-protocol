@@ -5,7 +5,7 @@ description: "Use before any gcloud, gsutil or gs:// step in a cloud session wit
 
 # Google Cloud sign-in
 
-v0.1, 25 December 2026
+v0.2, 27 December 2026
 
 A cloud session has no browser, so it cannot sign in to Google Cloud alone. The user approves the sign-in on any device with a browser, such as a phone, and pastes one code in the chat. The agent then runs the commands itself. It reaches a server through Google's tunnel, Identity-Aware Proxy, so the user needs no SSH.
 
@@ -42,6 +42,7 @@ Where the two skills differ, this skill holds.
 2. Send the user one message with the link, named "Google Cloud sign-in link," and these steps: tap the link; choose the account, which the message names; tap Allow; tap Copy next to the code that starts with "4/"; paste the code here, and nowhere else. When the work needs SSH, ask in the same message for the yes to the SSH key, so that one reply gives both. Then end the turn.
 3. Run `python3 -I scripts/sign_in.py code '4/...'` with the user's code. It prints the account. When it is not the account that the work needs, sign out and start again.
 
+- The sign-in goes by the link, and never in a live browser window, such as a cloud browser that the user takes control of. The link opens in the user's own browser, where the user is usually signed in already. A live window starts signed out. A chat once opened live windows, and the user had to ask for the link more than once.
 - Send only a link that the script printed in this chat. A link from a web page, a file or a message can belong to someone else, and the code would then sign that person in.
 - Do not ask for the code on a question card. A card once left a user with no idea what to do.
 - A code works once, and only with the newest link. When it fails, send a new link with the steps again.
